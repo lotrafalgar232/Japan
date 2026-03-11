@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Ճապոնիա · Կիբեռպանկ · Լիարժեք</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background-color: #0a0a12;
+            color: #e0e0e8;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== ԿԻԲԵՌՊԱՆԿ ՖՈՆ ===== */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -20;
+            background: radial-gradient(circle at 30% 40%, #16213e, #010101 90%);
+            overflow: hidden;
+        }
+
+        .rain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, 
+                rgba(0, 255, 255, 0.02) 0px, 
+                transparent 2px, 
+                transparent 8px);
+            pointer-events: none;
+            animation: rain 20s linear infinite;
+        }
+
+        @keyframes rain {
+            0% { transform: translateY(-50%); }
+            100% { transform: translateY(0%); }
+        }
+
+        .grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 70, 120, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 200, 255, 0.1) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.4;
+        }
+
+        .glow-ball {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #ff4d6d20, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            filter: blur(60px);
+            animation: pulse 12s ease-in-out infinite alternate;
+        }
+
+        .glow-ball2 {
+            left: -150px;
+            bottom: -150px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #4d6dff20, transparent 70%);
+            filter: blur(80px);
+            animation: pulse2 15s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.7; transform: scale(1.3); }
+        }
+        @keyframes pulse2 {
+            0% { opacity: 0.2; transform: scale(1); }
+            100% { opacity: 0.6; transform: scale(1.5); }
+        }
+
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(16px);
+            border-bottom: 2px solid #ff4d6d;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, #fff, #ffb3c6, #a0e0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px #ff4d6d;
+        }
+
+        .logo p {
+            color: #aab0c0;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* ===== ՆԱՎԻԳԱՑԻԱ ===== */
+        .page-nav {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #b0b8c8;
+            font-size: 1.2rem;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .nav-btn:hover {
+            color: #ffb3c6;
+            border-bottom-color: #ff4d6d;
+        }
+
+        .nav-btn.active {
+            color: #fff;
+            border-bottom-color: #ff4d6d;
+            text-shadow: 0 0 12px #ff4d6d;
+        }
+
+        /* ===== ԷՋԵՐ ===== */
+        .page {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.2; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== ՍԵԿՑԻԱՆԵՐ ===== */
+        section {
+            margin: 3rem 0;
+            background: rgba(10, 10, 20, 0.5);
+            backdrop-filter: blur(16px);
+            border: 1px solid #ff4d6d40;
+            border-radius: 40px 8px 40px 8px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px -20px #000, 0 0 0 1px #ff4d6d20 inset;
+        }
+
+        h2 {
+            font-size: 2.6rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            border-left: 12px solid #ff4d6d;
+            padding-left: 1.5rem;
+            color: #fff;
+            text-shadow: 0 0 15px #ff4d6d;
+            letter-spacing: -0.5px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: #ffb3c6;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        /* ===== ՔԱՐՏԵՐ ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid #ff4d6d40;
+            border-radius: 28px 4px 28px 4px;
+            padding: 2rem 1.5rem;
+            transition: 0.3s;
+            box-shadow: 0 8px 16px -8px #000;
+        }
+
+        .card:hover {
+            border-color: #ff4d6d;
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px #ff4d6d60;
+        }
+
+        .card strong {
+            font-size: 1.8rem;
+            color: #ffb3c6;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        /* ===== ՆԿԱՐՆԵՐԻ ԲԼՈԿՆԵՐ ===== */
+        .img-block {
+            margin: 2.5rem 0;
+            border-radius: 40px 8px 40px 8px;
+            overflow: hidden;
+            border: 3px solid #ff4d6d80;
+            max-height: 400px;
+            box-shadow: 0 0 50px #ff4d6d40;
+        }
+
+        .img-block img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.9) saturate(1.3);
+            transition: 0.3s;
+        }
+
+        .img-block:hover img {
+            filter: brightness(1) saturate(1.5);
+            transform: scale(1.02);
+        }
+
+        .img-caption {
+            margin-top: 0.5rem;
+            color: #aab0c0;
+            font-size: 0.95rem;
+            text-align: right;
+            border-bottom: 1px dashed #ff4d6d40;
+            padding-bottom: 0.3rem;
+        }
+
+        /* ===== ՊԱՏՄՈՒԹՅՈՒՆ ===== */
+        .history-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .history-item {
+            flex: 1 1 200px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-left: 8px solid #ff4d6d;
+            border-radius: 20px 0 20px 0;
+            padding: 2rem 1.5rem;
+        }
+
+        .history-item h4 {
+            font-size: 2rem;
+            color: #ffb3c6;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== ՏԵԽՆՈԼՈԳԻԱՆԵՐ ===== */
+        .tech-card {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid #ff4d6d60;
+            border-radius: 32px 4px 32px 4px;
+            padding: 2rem;
+        }
+
+        .tech-card h3 {
+            font-size: 2.2rem;
+            color: #ffb3c6;
+        }
+
+        /* ===== ՄՇԱԿՈՒՅԹ ===== */
+        .culture-flex {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .culture-col {
+            flex: 1 1 280px;
+        }
+
+        /* ===== ԱԴԱՊՏԻՎՈՒԹՅՈՒՆ ===== */
+        @media (max-width: 900px) {
+            h2 { font-size: 2rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="cyber-bg">
+        <div class="rain"></div>
+        <div class="grid"></div>
+        <div class="glow-ball"></div>
+        <div class="glow-ball2"></div>
+    </div>
+
+    <header>
+        <div class="wrapper header-inner">
+            <div class="logo">
+                <h1>ՃԱՊՈՆԻԱ · ԿԻԲԵՌՊԱՆԿ</h1>
+                <p>ԱՎԱՆԴՈՒՅԹՆԵՐ | ՏԵԽՆՈԼՈԳԻԱՆԵՐ | ԱՊԱԳԱ</p>
+            </div>
+            <div class="page-nav">
+                <button class="nav-btn active" data-page="home">ԳԼԽԱՎՈՐ</button>
+                <button class="nav-btn" data-page="history">ՊԱՏՄՈՒԹՅՈՒՆ</button>
+                <button class="nav-btn" data-page="culture">ՄՇԱԿՈՒՅԹ</button>
+                <button class="nav-btn" data-page="tech">ՏԵԽՆՈԼՈԳԻԱՆԵՐ</button>
+                <button class="nav-btn" data-page="extra">ԼՐԱՑՈՒՑԻՉ</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <!-- ===== ԳԼԽԱՎՈՐ ===== -->
+        <div id="home" class="page active-page">
+            <section>
+                <h2>ՆԵՐԱԾՈՒԹՅՈՒՆ</h2>
+                <div class="img-block">
+                    <img src="https://images.pexels.com/photos/2614818/pexels-photo-2614818.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Տոկիո գիշեր">
+                </div>
+                <div class="img-caption">Տոկիո · գիշերային մեգապոլիս</div>
+                <p style="font-size: 1.3rem; margin: 2rem 0;">Ճապոնիան միակ երկիրն է, որտեղ ապագան արդեն սկսվել է, բայց անցյալը երբեք չի ավարտվում: Այստեղ սամուրայական զրահները հարևան են ռոբոտներին, իսկ սակուրայի թերթիկները թափվում են նեոնային լույսերի տակ:</p>
+            </section>
+
+            <section>
+                <h2>ՀԵՏԱՔՐՔԻՐ ՓԱՍՏԵՐ</h2>
+                <div class="card-grid">
+                    <div class="card"><strong>🚄 ՇԻՆԿԱՆՍԵՆ</strong>Աշխարհի ամենաճշտապ գնացքը. ուշացումը միջինը 24 վայրկյանից պակաս է:</div>
+                    <div class="card"><strong>🏪 ՎԱՃԱՌՈՂ ԱՎՏՈՄԱՏՆԵՐ</strong>1 ավտոմատ 23 մարդու համար. վաճառում են ամեն ինչ՝ թարմ ձու, բանան, ծաղիկներ:</div>
+                    <div class="card"><strong>🧹 ՄԱՔՐՈՒԹՅԱՆ ՄՇԱԿՈՒՅԹ</strong>Դպրոցներում աշակերտներն իրենք են մաքրում դասասենյակները:</div>
+                    <div class="card"><strong>🍉 ՔԱՌԱԿՈՒՍԻ ՁՄԵՐՈՒԿ</strong>Աճեցվում է դեկորի համար, արժե մինչև $200:</div>
+                    <div class="card"><strong>😴 ԻՆԵՄՈՒՐԻ</strong>Քունը աշխատավայրում համարվում է աշխատասիրության նշան:</div>
+                    <div class="card"><strong>🐱 ԿԱՏՈՒՆԵՐԻ ԿՂԶԻՆԵՐ</strong>Կատուների թիվը 6 անգամ գերազանցում է մարդկանց թվին:</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== ՊԱՏՄՈՒԹՅՈՒՆ ===== -->
+        <div id="history" class="page">
+            <section>
+                <h2>ՊԱՏՄՈՒԹՅՈՒՆ</h2>
+                <div class="history-flex">
+                    <div class="history-item">
+                        <h4>Սամուրայներ</h4>
+                        <p>Ռազմիկների դաս, բուշիդո օրենսգիրք, կատանաներ։ Նրանք հետևում էին պատվի, հավատարմության և ինքնակատարելագործման սկզբունքներին։</p>
+                    </div>
+                    <div class="history-item">
+                        <h4>Էդոյի ժամանակ</h4>
+                        <p>Խաղաղության և մեկուսացման շրջան, երբ ծաղկեց մշակույթը՝ կաբուկի, ուկիյո-է, գեյշաներ, թեյի արարողություն։</p>
+                    </div>
+                    <div class="history-item">
+                        <h4>Մեյձիի վերականգնում</h4>
+                        <p>Կայսեր իշխանության վերականգնում, արդյունաբերական հեղափոխություն, արևմտականացում, երկաթուղիների կառուցում։</p>
+                    </div>
+                    <div class="history-item">
+                        <h4>Տնտեսական հրաշք</h4>
+                        <p>Հետպատերազմյան վերելք, ռոբոտաշինության ծնունդ, Toyota, Sony, Honda. Ճապոնիան դարձավ տեխնոլոգիական առաջատար։</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== ՄՇԱԿՈՒՅԹ ===== -->
+        <div id="culture" class="page">
+            <section>
+                <h2>ՄՇԱԿՈՒՅԹ ԵՎ ՍՆՈՒՆԴ</h2>
+                <div class="img-block">
+                    <img src="https://images.pexels.com/photos/8132911/pexels-photo-8132911.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Սակուրայի ծաղկում">
+                </div>
+                <div class="img-caption">Սակուրա · ծաղկման շրջան</div>
+                <div class="culture-flex">
+                    <div class="culture-col">
+                        <h3>🍣 Խոհանոց</h3>
+                        <p><strong>Սուշի</strong> – թարմ ձուկ և հատուկ բրինձ։ <strong>Ռամեն</strong> – արիշտա արգանակով։ <strong>Մոչի</strong> – բրնձի տորթ, ավանդական քաղցրավենիք։ <strong>Մատչա</strong> – փոշիացված կանաչ թեյ, որն օգտագործվում է թեյի արարողության ժամանակ։</p>
+                    </div>
+                    <div class="culture-col">
+                        <h3>🎎 Արվեստ</h3>
+                        <p><strong>Իկեբանա</strong> – ծաղիկների դասավորություն։ <strong>Կալիգրաֆիա</strong> – հիերոգլիֆների գեղեցիկ գրություն։ <strong>Կիմոնո</strong> – ավանդական հանդերձանք։ <strong>Նոհ և կաբուկի</strong> – ավանդական թատրոնի ձևեր։</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== ՏԵԽՆՈԼՈԳԻԱՆԵՐ ===== -->
+        <div id="tech" class="page">
+            <section>
+                <h2>ՏԵԽՆՈԼՈԳԻԱՆԵՐ</h2>
+                <div class="img-block">
+                    <img src="https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Ճապոնական ռոբոտ">
+                </div>
+                <div class="img-caption">Ժամանակակից ռոբոտ · ցուցահանդես</div>
+                <div class="card-grid">
+                    <div class="tech-card">
+                        <h3>🤖 Ռոբոտներ</h3>
+                        <p>ASIMO, Pepper, արդյունաբերական ռոբոտներ, ռոբոտ-բարիստներ, ռոբոտ-ընկերներ, անդրոիդներ։ Ճապոնիայում ռոբոտներն աշխատում են հյուրանոցներում, բանկերում, խանութներում։</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>🧠 Արհեստական բանականություն</h3>
+                        <p>AI տրանսպորտում, բժշկական ախտորոշում, դեմքի ճանաչում, ինքնակառավարվող մեքենաներ։ Toyota-ն և Honda-ն զարգացնում են AI-ով ավտոմեքենաներ։</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>🚄 Շինկանսեն</h3>
+                        <p>Արագընթաց գնացքներ 330 կմ/ժ, մագլև 603 կմ/ժ ռեկորդ: Ուշացումը չի գերազանցում 24 վայրկյանը։</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>📱 Էլեկտրոնիկա</h3>
+                        <p>Sony, Panasonic, Sharp – 8K, OLED, ռոբոտ-փոշեկուլներ, խելացի սարքեր, արբանյակային համակարգեր, կիսահաղորդիչներ։</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>🚗 Ավտոարտադրություն</h3>
+                        <p>Toyota (Mirai ջրածնային), Honda, Nissan (Leaf էլեկտրոմեքենա), ինքնավար համակարգեր, ռոբոտացված գործարաններ։</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>🦾 Կիբեռնետիկա</h3>
+                        <p>HAL 5 էկզոկմախք, նեյրոինտերֆեյսներ, վերականգնողական ռոբոտներ, մարդ-մեքենա սիմբիոզ, պրոթեզներ։</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== ԼՐԱՑՈՒՑԻՉ ===== -->
+        <div id="extra" class="page">
+            <!-- 1. Ավանդական ճարտարապետություն -->
+            <section>
+                <h2>🏯 Ավանդական ճարտարապետություն</h2>
+                <div class="img-block">
+                    <img src="https://images.pexels.com/photos/402028/pexels-photo-402028.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Կիոտոյի տաճար">
+                </div>
+                <div class="img-caption">Կիոտո · ոսկե տաղավար</div>
+                <div class="card-grid">
+                    <div class="card"><strong>🏯 Տաճարներ</strong>Ճապոնիայում կան ավելի քան 80,000 տաճարներ և սրբավայրեր։ Ամենահինը՝ Հորյու-ջի, կառուցվել է 607 թ.:</div>
+                    <div class="card"><strong>🏯 Ամրոցներ</strong>Հիմեձի ամրոցը ՅՈՒՆԵՍԿՕ-ի ժառանգություն է, երբեք չի նվաճվել պատերազմներում։</div>
+                    <div class="card"><strong>🏯 Այգիներ</strong>Ճապոնական այգիները խորհրդանշում են բնության ներդաշնակությունը. քարեր, ջուր, մամուռ:</div>
+                </div>
+            </section>
+
+            <!-- 2. Նանոտեխնոլոգիաներ -->
+            <section>
+                <h2>⚙️ Նանոտեխնոլոգիաներ</h2>
+                <div class="img-block">
+                    <img src="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Նանոտեխնոլոգիաների լաբորատորիա">
+                </div>
+                <div class="img-caption">Հետազոտական կենտրոն · Ցուկուբա</div>
+                <div class="card-grid">
+                    <div class="card"><strong>🔬 Նանոմեքենաներ</strong>Ճապոնացի գիտնականները ստեղծել են աշխարհի ամենափոքր մեքենան՝ 1 նանոմետր չափի։</div>
+                    <div class="card"><strong>🔬 Գրաֆեն</strong>Ճապոնիան առաջատար է գրաֆենի հետազոտություններում, որը 200 անգամ ամուր է պողպատից։</div>
+                    <div class="card"><strong>🔬 Նանոբժշկություն</strong>Նանոմասնիկներ օգտագործվում են քաղցկեղի բուժման նպատակային թերապիաներում։</div>
+                </div>
+            </section>
+
+            <!-- 3. Անիմե և մանգա -->
+            <section>
+                <h2>🎌 Անիմե և մանգա</h2>
+                <div class="img-block">
+                    <img src="https://images.pexels.com/photos/6932695/pexels-photo-6932695.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Անիմե խանութ Տոկիոյում">
+                </div>
+                <div class="img-caption">Ակիհաբարա · անիմե թաղամաս</div>
+                <div class="card-grid">
+                    <div class="card"><strong>🎬 Studio Ghibli</strong>Հայաո Միյաձակիի ֆիլմերը («Լապուտա», «Իմ հարևան Տոտորո») դարձել են համաշխարհային դասական։</div>
+                    <div class="card"><strong>📘 Shonen Jump</strong>Աշխարհի ամենավաճառվող մանգա ամսագիրը (One Piece, Naruto, Dragon Ball):</div>
+                    <div class="card"><strong>🎭 Կոսպլեյ</strong>Տարեկան անցկացվում են հարյուրավոր կոսպլեյ փառատոներ ամբողջ Ճապոնիայում։</div>
+                </div>
+            </section>
+
+            <!-- 4. Բնություն և աշխարհագրություն -->
+            <section>
+                <h2>🗻 Բնություն և աշխարհագրություն</h2>
+                <div class="img-block">
+                    <img src="https://images.pexels.com/photos/3408353/pexels-photo-3408353.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Ֆուձիյամա լեռ">
+                </div>
+                <div class="img-caption">Ֆուձիյամա · Ճապոնիայի ամենաբարձր լեռը</div>
+                <div class="card-grid">
+                    <div class="card"><strong>🗻 Ֆուձիյամա</strong>3776 մետր, գործող հրաբուխ, ՅՈՒՆԵՍԿՕ-ի ժառանգություն, սուրբ վայր։</div>
+                    <div class="card"><strong>♨️ Օնսեն</strong>Տաք աղբյուրներ. ավելի քան 3000 տաք աղբյուրներ ամբողջ երկրում։</div>
+                    <div class="card"><strong>🌸 Սակուրա</strong>Ծաղկման շրջանը տևում է մոտ մեկ շաբաթ, գուշացվում է ազգային եղանակով։</div>
+                </div>
+            </section>
+
+            <!-- 5. Ճապոնական դիզայն -->
+            <section>
+                <h2>🎨 Ճապոնական դիզայն</h2>
+                <div class="img-block">
+                    <img src="https://images.pexels.com/photos/5723900/pexels-photo-5723900.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Մինիմալիստական ինտերիեր">
+                </div>
+                <div class="img-caption">Մինիմալիզմ · վաբի-սաբի</div>
+                <div class="card-grid">
+                    <div class="card"><strong>🎨 Վաբի-սաբի</strong>Գեղեցկություն անկատարության մեջ, ասիմետրիա, պարզություն, բնականություն։</div>
+                    <div class="card"><strong>🎨 Մինիմալիզմ</strong>Muji, Kenzo, Issey Miyake - ճապոնական դիզայնի համաշխարհային ճանաչում։</div>
+                    <div class="card"><strong>🎨 Ուկիյո-է</strong>Ավանդական փայտագրություններ, որոնք ազդել են իմպրեսիոնիստների վրա (Հոկուսայ)։</div>
+                </div>
+            </section>
+
+            <!-- 6. Տեխնոլոգիական ստարտափներ -->
+            <section>
+                <h2>💡 Տեխնոլոգիական ստարտափներ</h2>
+                <div class="img-block">
+                    <img src="https://images.pexels.com/photos/2566581/pexels-photo-2566581.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Ստարտափ գրասենյակ">
+                </div>
+                <div class="img-caption">Տոկիո · Shibuya startup hub</div>
+                <div class="card-grid">
+                    <div class="card"><strong>💻 Mercari</strong>Ճապոնական առաջին unicorn, վաճառքի հարթակ, արժեքը $2 մլրդ+</div>
+                    <div class="card"><strong>💻 Preferred Networks</strong>AI և խորը ուսուցում, աշխատում է Toyota-ի և Fanuc-ի հետ։</div>
+                    <div class="card"><strong>💻 SmartHR</strong>HR տեխնոլոգիաներ, գնահատվում է $1.5 մլրդ, օգտագործում է 50,000+ ընկերություն։</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <div class="wrapper footer-inner">
+            <div>© · Ճապոնիա · ավանդույթներ և տեխնոլոգիաներ</div>
+            <div>❖ 東京 ❖</div>
+            <div>կիբեռպանկ · մինիմալիզմ</div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const pages = document.querySelectorAll('.page');
+            const navBtns = document.querySelectorAll('.nav-btn');
+
+            function showPage(pageId) {
+                pages.forEach(p => p.classList.remove('active-page'));
+                navBtns.forEach(b => b.classList.remove('active'));
+
+                const target = document.getElementById(pageId);
+                if (target) target.classList.add('active-page');
+
+                const activeBtn = Array.from(navBtns).find(b => b.dataset.page === pageId);
+                if (activeBtn) activeBtn.classList.add('active');
+
+                history.replaceState(null, null, '#' + pageId);
+            }
+
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', () => showPage(btn.dataset.page));
+            });
+
+            const hash = window.location.hash.replace('#', '');
+            if (hash && ['home','history','culture','tech','extra'].includes(hash)) {
+                showPage(hash);
+            } else {
+                showPage('home');
+            }
+        })();
+    </script>
+</body>
+</html>
